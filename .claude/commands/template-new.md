@@ -4,7 +4,7 @@ argument-hint: <new monorepo name>
 ---
 
 Use the **template-builder** agent to bootstrap a brand-new monorepo, following the
-`templates/frontend/Next.js_monorepo/` docs (README Quickstart A and `06-scaffolding-checklist.md`).
+`.claude/templates/frontend/Next.js_monorepo/` docs (README Quickstart A and `06-scaffolding-checklist.md`).
 
 Monorepo name: $ARGUMENTS
 

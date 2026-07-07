@@ -4,7 +4,7 @@ argument-hint: <new app name>
 ---
 
 Use the **template-builder** agent to add a new app to the current monorepo, following the
-`templates/frontend/Next.js_monorepo/` docs (README Quickstart B and `06-scaffolding-checklist.md` section B).
+`.claude/templates/frontend/Next.js_monorepo/` docs (README Quickstart B and `06-scaffolding-checklist.md` section B).
 
 New app name: $ARGUMENTS
 

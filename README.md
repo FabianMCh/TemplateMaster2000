@@ -75,8 +75,11 @@ npx @fabianmch/templatemaster2000 list             # show which agents the packa
 npx @fabianmch/templatemaster2000 install --force  # overwrite existing files
 ```
 
-The installer only copies agent `.md` files into `.claude/agents/`; it touches
-nothing else. Existing files are skipped unless you pass `--force`.
+The installer copies three things into `.claude/`: the agent(s) into
+`.claude/agents/`, the slash commands into `.claude/commands/`, and the template
+reference library into `.claude/templates/` (the agent reads its stubs from
+there). It touches nothing else. Existing files are skipped unless you pass
+`--force`.
 
 > Project-scoped agents win over user-scoped ones if both define the same name.
 
@@ -138,13 +141,21 @@ piece before generating anything — it won't invent rules you didn't give it.
 ```
 TemplateMaster2000/
 ├─ .claude/
-│  └─ agents/
-│     └─ template-builder.md   # the expert template-builder subagent (source of truth)
+│  ├─ agents/
+│  │  └─ template-builder.md   # the expert template-builder subagent (source of truth)
+│  ├─ commands/                # slash commands that hand off to the agent
+│  │  ├─ template-new.md
+│  │  ├─ template-app.md
+│  │  └─ template-from-stub.md
+│  └─ templates/               # the reference stub library the agent reads
+│     └─ frontend/Next.js_monorepo/
 ├─ bin/
 │  └─ install.js               # `npx @fabianmch/templatemaster2000 install` CLI
 ├─ package.json                # npm package + bin entry
 └─ README.md
 ```
 
-> The agent files in `.claude/agents/` are both what this repo uses locally **and**
-> what the npm installer ships — a single source of truth, no duplication.
+> Everything under `.claude/` is both what this repo uses locally **and** what the
+> npm installer ships — a single source of truth, no duplication. Because the
+> layout is identical in the source repo and in an installed project, the agent's
+> `.claude/templates/` references resolve the same way everywhere.

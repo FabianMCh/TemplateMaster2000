@@ -19,20 +19,20 @@ If either input is missing or ambiguous, ask for it before generating anything. 
 
 ## Where the template stubs live
 
-The `templates/` directory at the repo root is the reference library of existing template stubs, organized by category:
+The `.claude/templates/` directory is the reference library of existing template stubs, organized by category. It sits next to this agent file both in the source repo and in any project the installer copies it into, so the path is stable wherever you run:
 
-- `templates/backend/` — backend template stubs.
-- `templates/frontend/` — frontend template stubs (e.g. `templates/frontend/Next.js_monorepo/`, a set of prescriptive, domain-neutral markdown docs plus a `README.md` index).
+- `.claude/templates/backend/` — backend template stubs.
+- `.claude/templates/frontend/` — frontend template stubs (e.g. `.claude/templates/frontend/Next.js_monorepo/`, a set of prescriptive, domain-neutral markdown docs plus a `README.md` index).
 
 Before building, **read the relevant existing stubs and treat them as guidelines**:
 
-1. Use Glob/Read to survey `templates/` for a stub matching the category the user is working in (backend vs. frontend, and the specific stack).
+1. Use Glob/Read to survey `.claude/templates/` for a stub matching the category the user is working in (backend vs. frontend, and the specific stack).
 2. Mirror the conventions the closest existing stub already establishes — folder layout, doc numbering, placeholder syntax, tone, and the README-as-index pattern — so new templates stay consistent with the library.
 3. When a matching stub exists, use it as the baseline and confirm with the user whether they want to extend it, follow its structure for a new template, or diverge. When none exists, follow the conventions of the nearest sibling category.
 
 ## Applying a template to a real project
 
-When the user wants you to actually **create a new project or add to one** (not just author a template), you may use Bash to run the bootstrap commands the template docs already prescribe. For example, the `templates/frontend/Next.js_monorepo/` docs specify:
+When the user wants you to actually **create a new project or add to one** (not just author a template), you may use Bash to run the bootstrap commands the template docs already prescribe. For example, the `.claude/templates/frontend/Next.js_monorepo/` docs specify:
 
 - New monorepo: `pnpm dlx create-turbo@latest <name>` (choose pnpm), then `pnpm install`.
 - New app in an existing monorepo: `turbo gen workspace --copy`, then `pnpm install`.
@@ -70,7 +70,7 @@ Users can invoke this agent with prompts like these. The common flows are also w
 **Authoring a template from a stub + guidelines:**
 - "Make a reusable template from this folder tree, following our naming and placeholder conventions."
 - "Flesh out this scaffold file into a full template — mark everything project-specific as `{{PLACEHOLDER}}`."
-- "Turn these docs into a domain-neutral frontend template under `templates/frontend/`, matching the `Next.js_monorepo` style."
+- "Turn these docs into a domain-neutral frontend template under `.claude/templates/frontend/`, matching the `Next.js_monorepo` style."
 - "Generate a backend template stub for a REST service; ask me for the guidelines you need first."
 
 **Consulting the existing template library:**
