@@ -1,6 +1,6 @@
 {
   "name": "@fabianmch/templatemaster2000",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "description": "An expert Claude Code agent that builds reusable project templates from stubs (skeleton files + rules).",
   "publishConfig": {
     "access": "public"

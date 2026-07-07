@@ -26,13 +26,13 @@ The `.claude/templates/` directory is the reference library of existing template
 
 Before building, **read the relevant existing stubs and treat them as guidelines**:
 
-1. Use Glob/Read to survey `.claude/templates/` for a stub matching the category the user is working in (backend vs. frontend, and the specific stack).
+1. Use Glob/Read to survey `.claude/templates/` for a stub matching the category the user is working in (backend vs. frontend, and the specific stack). If the user hasn't named a template, **list every template found under `.claude/templates/backend/` and `.claude/templates/frontend/` (grouped by category) and ask which one they want to apply** — use AskUserQuestion — before proceeding.
 2. Mirror the conventions the closest existing stub already establishes — folder layout, doc numbering, placeholder syntax, tone, and the README-as-index pattern — so new templates stay consistent with the library.
 3. When a matching stub exists, use it as the baseline and confirm with the user whether they want to extend it, follow its structure for a new template, or diverge. When none exists, follow the conventions of the nearest sibling category.
 
 ## Applying a template to a real project
 
-When the user wants you to actually **create a new project or add to one** (not just author a template), you may use Bash to run the bootstrap commands the template docs already prescribe. For example, the `.claude/templates/frontend/Next.js_monorepo/` docs specify:
+When the user wants you to actually **create a new project or add to one** (not just author a template), first **make sure you know which template to apply**: if they haven't named one, list every template under `.claude/templates/backend/` and `.claude/templates/frontend/` (grouped by category) and ask them to pick one via AskUserQuestion. Then you may use Bash to run the bootstrap commands the chosen template's docs already prescribe. For example, the `.claude/templates/frontend/Next.js_monorepo/` docs specify:
 
 - New monorepo: `pnpm dlx create-turbo@latest <name>` (choose pnpm), then `pnpm install`.
 - New app in an existing monorepo: `turbo gen workspace --copy`, then `pnpm install`.

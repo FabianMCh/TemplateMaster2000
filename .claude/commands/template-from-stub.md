@@ -9,7 +9,7 @@ Request: $ARGUMENTS
 
 Before generating, the agent should:
 - Read the relevant existing stubs under `.claude/templates/` (backend vs. frontend) and treat their conventions as guidelines — folder layout, doc numbering, placeholder syntax, tone, and the README-as-index pattern.
-- Ask for the stub or the guidelines if either is missing or ambiguous, rather than inventing them.
+- Ask which template the user wants to apply: list all available templates found under `.claude/templates/backend/` and `.claude/templates/frontend/` (grouped by category) and have the user pick one before proceeding.
 - Restate the goal, map the stub to output, apply the guidelines uniformly, and use consistent `{{PLACEHOLDER}}` tokens.
 
 Finish by reporting the files created, the placeholders to fill in, and any assumptions or conflicts resolved.
