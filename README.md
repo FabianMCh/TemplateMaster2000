@@ -58,9 +58,7 @@ Claude Code loads agents from two places:
 - `.claude/agents/` in a project — available only in that project.
 - `~/.claude/agents/` — available in **every** project on your machine.
 
-Pick whichever scope you want. The easiest way is the bundled installer.
-
-**Option A — install via npx (recommended):**
+Install the agent with a single `npx` command — pick the scope you want:
 
 ```bash
 # into the current project (./.claude/agents)
@@ -79,17 +77,6 @@ npx templatemaster2000 install --force  # overwrite existing files
 
 The installer only copies agent `.md` files into `.claude/agents/`; it touches
 nothing else. Existing files are skipped unless you pass `--force`.
-
-**Option B — clone the repo (for hacking on the agents):**
-
-```bash
-git clone <your-fork-url> TemplateMaster2000
-cd TemplateMaster2000
-```
-
-Any Claude Code session started inside this folder sees the agent immediately (it
-already lives in `.claude/agents/`). To also make your local copy global, run
-`node bin/install.js install --global`.
 
 > Project-scoped agents win over user-scoped ones if both define the same name.
 

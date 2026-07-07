@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "An expert Claude Code agent that builds reusable project templates from stubs (skeleton files + rules).",
   "author": "fabianmch <fabianandres17@hotmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FabianMCh/TemplateMaster2000.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FabianMCh/TemplateMaster2000/issues"
+  },
+  "homepage": "https://github.com/FabianMCh/TemplateMaster2000#readme",
   "bin": {
     "templatemaster2000": "bin/install.js"
   },
