@@ -1,0 +1,28 @@
+{
+  "name": "templatemaster2000",
+  "version": "0.1.0",
+  "description": "An expert Claude Code agent that builds reusable project templates from stubs (skeleton files + rules).",
+  "author": "fabianmch <fabianandres17@hotmail.com>",
+  "bin": {
+    "templatemaster2000": "bin/install.js"
+  },
+  "files": [
+    "bin/",
+    ".claude/agents/",
+    "README.md"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "agent",
+    "subagent",
+    "template",
+    "scaffold",
+    "nextjs",
+    "fastapi"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  }
+}
