@@ -62,17 +62,17 @@ Install the agent with a single `npx` command — pick the scope you want:
 
 ```bash
 # into the current project (./.claude/agents)
-npx templatemaster2000 install
+npx @fabianmch/templatemaster2000 install
 
 # into your user directory, available everywhere (~/.claude/agents)
-npx templatemaster2000 install --global
+npx @fabianmch/templatemaster2000 install --global
 ```
 
 Other commands:
 
 ```bash
-npx templatemaster2000 list             # show which agents the package bundles
-npx templatemaster2000 install --force  # overwrite existing files
+npx @fabianmch/templatemaster2000 list             # show which agents the package bundles
+npx @fabianmch/templatemaster2000 install --force  # overwrite existing files
 ```
 
 The installer only copies agent `.md` files into `.claude/agents/`; it touches
@@ -141,7 +141,7 @@ TemplateMaster2000/
 │  └─ agents/
 │     └─ template-builder.md   # the expert template-builder subagent (source of truth)
 ├─ bin/
-│  └─ install.js               # `npx templatemaster2000 install` CLI
+│  └─ install.js               # `npx @fabianmch/templatemaster2000 install` CLI
 ├─ package.json                # npm package + bin entry
 └─ README.md
 ```
